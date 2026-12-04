@@ -1,102 +1,165 @@
 export const metadata = {
-  title: 'Resume | Rishon Muppaneni',
-  description: 'Education, research, projects, leadership, and technical skills — Rishon Muppaneni’s resume.',
+  title: 'Resume | Rishon Valleru Muppaneni',
+  description:
+    'Education, honors, research, engineering experience, leadership, and technical skills — Rishon Valleru Muppaneni’s resume.',
 };
 
-const sections = [
+interface ResumeEntry {
+  title?: string;
+  meta?: string;
+  bullets?: string[];
+}
+
+interface ResumeSection {
+  title: string;
+  entries: ResumeEntry[];
+}
+
+const sections: ResumeSection[] = [
   {
-    title: 'EDUCATION',
+    title: 'EDUCATION AND ACADEMIC PREPARATION',
     entries: [
       {
-        title: 'Irvington High School, Fremont, California',
-        meta: 'Class of 2028 (Junior) · Expected Graduation: 2028',
-      },
-      {
-        title: 'Academic Profile & Coursework',
+        title: 'Irvington High School, Fremont, CA',
+        meta: 'Expected graduation 2028 · Grade 11 | Unweighted 3.88',
         bullets: [
-          'Strong academic standing with focused coursework in Advanced Mathematics, Physics, Chemistry, and Computer Science',
-          'Coursework: AP Computer Science, AP Physics, Calculus, Data Structures & Algorithms, Principles of Engineering',
-          'Self-directed research in biomedical signal processing, machine learning architectures, and embedded electronics',
+          'Relevant coursework: AP Calculus BC, AP Physics 1, AP Physics 2, AP Computer Science A, Spanish 4',
+          'Math Mentor for precalculus and AP Calculus in a teacher-led mentoring network',
         ],
       },
     ],
   },
   {
-    title: 'RESEARCH & ENGINEERING PROJECTS',
+    title: 'HONORS AND AWARDS',
     entries: [
       {
-        title: 'EEG Wearable Headset for Intent Classification — Lead Engineer & Researcher',
-        meta: '2026 - Present',
         bullets: [
-          'Developing a wearable EEG headset that captures brainwave activity from neurodiverse children to identify intentional communication signals',
-          'Architecting signal acquisition and digital filtering pipelines in Python to remove noise and artifact interference',
-          'Training classification models to recognize communicative intentions and suggest real-time responsive choices',
-          'Designing an ergonomic, non-intrusive headpiece and electrode configuration comfortable for sensory-sensitive children',
-        ],
-      },
-      {
-        title: "Alzheimer's Disease Stage Classification Model — Deep Learning Researcher",
-        meta: '2025 - 2026',
-        bullets: [
-          'Engineered a convolutional neural network (CNN) model to classify progressive stages of dementia and Alzheimer’s Disease from MRI brain scans',
-          'Extracted structural biomarker features across convolutional layers to distinguish early-stage cognitive impairment from healthy tissue',
-          'Trained and evaluated models with cross-validation to support accessible, pre-diagnostic clinical screening tools',
-        ],
-      },
-      {
-        title: 'Communication Button Device for Non-Verbal Children — Hardware Designer',
-        meta: '2026 - Present',
-        bullets: [
-          'Designing a dedicated tactile button device enabling non-verbal children to record and vocalize pre-set and custom messages with one touch',
-          'Developing schematics and PCB layout with microcontroller, audio record/playback modules, and rechargeable battery power circuit',
-          'Formulating enclosure ergonomics and button resistance tailored to motor abilities of young learners',
-        ],
-      },
-      {
-        title: 'Assistive Navigation Stick for Visually Impaired — Prototyper & Builder',
-        meta: '2025 - Present',
-        bullets: [
-          'Created a smart walking stick utilizing ultrasonic and proximity sensors to detect low-lying and mid-level obstacles',
-          'Programmed microcontroller logic to trigger intuitive haptic vibration pulses and auditory indicators based on distance',
-          'Tested and iterated sensor placements to maximize scanning field and eliminate navigational dead zones',
+          'Alameda County Science & Engineering Fair: 2nd place in Bioinformatics and Computational Biology (MRI classification, 2026); 2nd place in Embedded Systems (EyeWheels, 2025)',
+          'American Mathematics Competitions: AMC 10A, 135/150; AMC 10B, 135/150 (2025)',
+          'Congressional Award, 2026',
         ],
       },
     ],
   },
   {
-    title: 'LEADERSHIP, NON-PROFIT, AND ACTIVITIES',
+    title: 'RESEARCH AND TECHNICAL PROJECTS',
     entries: [
       {
-        title: 'Rooting Minds (501(c)(3) Non-Profit Organization) — Co-Founder & Vice President',
-        meta: '2025 - Present',
+        title: 'EEG-Based Intent Detection for Non-Verbal Children — Researcher',
+        meta: '2026–Present · Mentor: Atul Dubey',
         bullets: [
-          'Co-founded a community non-profit focused on fostering critical thinking, cognitive agility, and STEM interest among neurodiverse youth',
-          'Designed hands-on game decks and interactive activities specifically adapted for neurodivergent cognitive styles',
-          'Organized and led community workshops, partnering with families and local groups in Fremont and the greater Bay Area',
-          'Directly gathered feedback from students to guide development of new assistive devices and educational tools',
+          'Building a dashboard and ML model to infer basic intentions from consumer EEG headsets; switched from the Mindwave Mobile 2 to the Mino Link after unreliable data capture',
+          'Next steps: consented data collection, model training (target 75%+ accuracy), and an enclosure; competing at ACSEF 2027',
         ],
       },
       {
-        title: 'STEM Mentorship & Academic Clubs — Active Member & Peer Tutor',
-        meta: 'Irvington High School · 2024 - Present',
+        title: 'Alzheimer’s Early Detection from MRI — Independent Researcher',
+        meta: '2025–2026 · Mentor: Shashank Mishra',
         bullets: [
-          'Assisting fellow students with coding assignments, physics problem-solving, and science fair preparation',
-          'Participating in school technology showcases, robotics clubs, and maker community events',
+          'Trained a MobileNetV2 transfer-learning model to classify MRI slices into four dementia stages using a public Kaggle dataset; addressed class imbalance with focal loss, class weighting, and threshold calibration',
+          'Reported class-specific AUCs of 0.971 for the non-demented category and 0.939 for very mild dementia; analyzed classification errors using a confusion matrix',
+          'Co/sole authored paper “Leakage-Aware Evaluation of an Imbalance-Robust MobileNetV2 Framework for Dementia Stage Classification from OASIS MRI Slices;” accepted, IEEE ISASF2026 Conference, November 2026.',
+        ],
+      },
+      {
+        title: 'AI-Powered Medical Wearable and VITALIS Framework — Researcher and Coauthor',
+        meta: '2024–2026 · Robolabs | Team of 8',
+        bullets: [
+          'Contributed to an AI wearable that monitors vital signs in older adults and chronically ill patients and escalates emergencies to caregivers, clinicians, and emergency services',
+          'Helped define technical specifications and develop a prototype model for U.S. Provisional Patent Application No. 63/887,594',
+          'Coauthored paper “VITALIS: A Patient-Owned Agentic Framework for Emergency Detection and Governed Clinical Disclosure,” Youth Innovation Journal, Summer 2026',
+        ],
+      },
+      {
+        title: 'EyeWheels: Smart Stick with Vision for Independent Mobility — Researcher',
+        meta: '2024–2025 · Mentor: Atul Dubey',
+        bullets: [
+          'Built a camera-equipped robotic prototype with a mounted white cane that detects obstacles, combining object detection, spoken scene descriptions, and navigation commands for visually impaired users',
+          'Fine-tuned a pretrained YOLOv11s model on a public Kaggle dataset and deployed it on a Raspberry Pi; 2nd Place, ACSEF 2025',
         ],
       },
     ],
   },
   {
-    title: 'TECHNICAL SKILLS & DOMAINS',
+    title: 'ENGINEERING EXPERIENCE',
     entries: [
       {
-        title: 'Technical Summary',
+        title: 'Assistive Devices for Nonspeaking Children — Designer and Builder',
+        meta: '2026–Present · Mentor: Jithin T. J. (Trainee/Student)',
         bullets: [
-          'Hardware & Embedded: Microcontrollers, EEG & Biosignal Sensors, PCB & Schematic Development, Breadboard Prototyping, Soldering, Hardware Debugging',
-          'AI & Machine Learning: Python, Deep Learning (CNNs), PyTorch, Scikit-Learn, Medical Image Classification, Signal Processing (DSP, FFT, Filtering)',
-          'Programming Languages: Python, C/C++, TypeScript, JavaScript, HTML5/CSS3',
-          'Tools & Frameworks: Next.js, React, Tailwind CSS, Git/GitHub, Linux/CLI, CAD Prototyping',
-          'Domain Areas: Assistive Technology, Neurodiversity Inclusion, Biomedical Instrumentation, Wearables',
+          'Developing a handheld communication device with an ESP32-S3, nine record-and-play messages, and a rechargeable battery; designed and ordered the printed circuit board',
+          'Currently working on making an app where the physical card game can be played to increase accessibility to neurodivergent children globally',
+        ],
+      },
+      {
+        title: 'Fluora Bioscience Laboratories — Electronics Engineer Trainee',
+        meta: '2026',
+        bullets: [
+          'Designing the electronics for a portable fluorometer, leading the electronics breadboarding team and participating in weekly design reviews',
+          'Built button-triggered measurement using alternating blue and green LEDs, LED irradiance sensing, and two switchable optical filters',
+          'Measured light intensity using photodetector and amplifier chain sampled at 100 Hz; worked on Arduino code with ESP32 microcontroller; used a rechargeable battery sized for 100+ measurements per charge',
+        ],
+      },
+      {
+        title: 'Evodyne Robotics — Engineer and Designer',
+        meta: '2025–2026',
+        bullets: [
+          'Programmed an Evodog robot using Arduino and Python to perform sitting, crouching, standing, and walking movements',
+          'Joined a complex team-based humanoid project (Evodroid); led the head and neck assembly team; used Fusion 360 to design components and engineer neck motion',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'LEADERSHIP AND COMMUNITY',
+    entries: [
+      {
+        title: 'Rooting Minds — Co-Founder, Vice President',
+        meta: '2025–Present · Partners: FCSN, WeEMBRACE, Irvington High Neurodiversity Club · instagram.com/rootingminds',
+        bullets: [
+          'Co-founded Rooting Minds with my brother. Lead biweekly workshops for neurodivergent children with Friends of Children with Special Needs and online art and game classes with WeEMBRACE',
+          'Designed an animal-and-math matching game and distributed 100 decks. Recruited and paired more than 10 volunteers with children for one-to-one workshops',
+        ],
+      },
+      {
+        title: 'FRC Robotics — Mechanical and Electrical Engineer',
+        meta: '2024–2026 · Avalon Community ~ Worked with BIF Students',
+        bullets: [
+          'Wired electrical systems and fabricated mechanical components for two competition robots with a 7–8 person team',
+        ],
+      },
+      {
+        title: 'Cricket — Player, Captain',
+        meta: '2019–2024 · American School of Cricketing Excellence (ASCE); U11, U13',
+        bullets: [
+          'Captained the U11 team in 2021, leading the squad to near-semifinal qualification',
+          'Best player in ASCE across the 2021–2022 circuit',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'WORK, INTERNSHIPS AND RESPONSIBILITIES',
+    entries: [
+      {
+        title: 'Math Mentor — Private',
+        meta: '2026–Present · AP Calculus and Precalculus tutoring for current students',
+        bullets: [
+          'Help go over tests/quizzes with students',
+          'Grade homeworks when teacher needs',
+          'Go to flex sessions to answer any questions students have',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'TECHNICAL SKILLS',
+    entries: [
+      {
+        bullets: [
+          'Programming: Python, Java, Arduino programming',
+          'Design and fabrication: Fusion 360, KiCad, PCB design, breadboarding, soldering, 3D printing',
+          'Languages: English and Telugu (native); Spanish (intermediate)',
         ],
       },
     ],
@@ -111,9 +174,12 @@ export default function Resume() {
       <section className="relative overflow-hidden pt-16 pb-14 md:pt-20 md:pb-16 border-b border-slate-200/80 bg-white">
         <div className="container-custom flex flex-wrap justify-between items-end gap-6">
           <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-sky-600 mb-2">
+              Rishon Valleru Muppaneni
+            </p>
             <h1 className="heading-lg mb-3 text-slate-900">Resume</h1>
             <p className="text-slate-500 text-sm">
-              rishonmuppaneni@gmail.com · Fremont, California · Irvington High School
+              Fremont, California, United States · rishonmuppaneni@gmail.com · 669-249-8048
             </p>
           </div>
           <a
@@ -141,7 +207,9 @@ export default function Resume() {
               </h2>
               {section.entries.map((entry, i) => (
                 <div key={i} className="mb-6 last:mb-0">
-                  <h3 className="font-bold text-slate-900 text-base mb-1">{entry.title}</h3>
+                  {entry.title && (
+                    <h3 className="font-bold text-slate-900 text-base mb-1">{entry.title}</h3>
+                  )}
                   {entry.meta && <p className="text-xs text-slate-500 mb-2.5 font-medium">{entry.meta}</p>}
                   {entry.bullets && (
                     <ul className="text-sm space-y-2 text-slate-600 mt-2">
