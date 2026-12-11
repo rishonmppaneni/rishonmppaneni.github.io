@@ -434,7 +434,7 @@ export default function Home() {
 
         <Reveal className="container-custom relative z-10 text-center text-white space-y-8">
           <h2 className="heading-lg text-white mb-4 tracking-tight">Got an Idea? Let's Build It</h2>
-          <p className="prose text-lg text-slate-300 max-w-2xl mx-auto">
+          <p className="prose text-lg text-slate-200 max-w-2xl mx-auto">
             Whether it's a research collaboration, an assistive tech project, or you just want to talk about wearables and AI for neurodiverse kids — I'd love to hear from you.
           </p>
 
